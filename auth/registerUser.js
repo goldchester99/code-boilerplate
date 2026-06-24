@@ -1,5 +1,6 @@
 import { hashPassword } from './hashPassword.js';
 import { generateToken } from './generateToken.js';
+import { generateRefreshToken } from './generateRefreshToken.js';
 
 export const registerUser = async (email, password, Model) => {
   if (!email || !password || !Model) {
@@ -17,6 +18,7 @@ export const registerUser = async (email, password, Model) => {
   const hashedPassword = await hashPassword(password);
   const user = await Model.create({ email, password: hashedPassword });
 
-  const token = generateToken(user._id ?? user.id);
-  return { user, token };
+  const accessToken = generateToken(user._id ?? user.id);
+  const { refreshToken, hashedRefreshToken } = generateRefreshToken();
+  return { user, accessToken, refreshToken, hashedRefreshToken };
 };

@@ -1,5 +1,6 @@
 import { verifyPassword } from './verifyPassword.js';
 import { generateToken } from './generateToken.js';
+import { generateRefreshToken } from './generateRefreshToken.js';
 
 export const loginUser = async (email, password, Model) => {
   if (!email || !password || !Model) {
@@ -22,6 +23,7 @@ export const loginUser = async (email, password, Model) => {
     throw err;
   }
 
-  const token = generateToken(user._id ?? user.id);
-  return { user, token };
+  const accessToken = generateToken(user._id ?? user.id);
+  const { refreshToken, hashedRefreshToken } = generateRefreshToken();
+  return { user, accessToken, refreshToken, hashedRefreshToken };
 };

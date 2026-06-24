@@ -4,3 +4,6 @@ export { generateToken } from './generateToken.js';
 export { verifyToken } from './verifyToken.js';
 export { registerUser } from './registerUser.js';
 export { loginUser } from './loginUser.js';
+export { generateRefreshToken } from './generateRefreshToken.js';
+export { verifyRefreshToken } from './verifyRefreshToken.js';
+export { rotateToken } from './rotateToken.js';
